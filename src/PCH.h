@@ -9,7 +9,33 @@
 
 #include <ClibUtil/simpleIni.hpp>
 #include <ClibUtil/distribution.hpp>
+#ifdef IHUD_NG
+// the clib-util in the ng build has no singleton.hpp
+namespace clib_util::singleton
+{
+	template <class T>
+	class ISingleton
+	{
+	public:
+		static T* GetSingleton()
+		{
+			static T singleton;
+			return std::addressof(singleton);
+		}
+
+		ISingleton(const ISingleton&) = delete;
+		ISingleton(ISingleton&&) = delete;
+		ISingleton& operator=(const ISingleton&) = delete;
+		ISingleton& operator=(ISingleton&&) = delete;
+
+	protected:
+		ISingleton() = default;
+		~ISingleton() = default;
+	};
+}
+#else
 #include <ClibUtil/singleton.hpp>
+#endif
 #include <ClibUtil/string.hpp>
 #include <spdlog/sinks/basic_file_sink.h>
 
@@ -54,4 +80,14 @@ namespace stl
 #	define OFFSET(se, ae) se
 #endif
 
+#ifdef IHUD_NG
+// ng build (alandtse CommonLibSSE-NG): the plugin version comes from ng.cmake, not cmake/Version.h.in
+namespace Version
+{
+	inline constexpr std::size_t MAJOR = 3;
+	inline constexpr auto NAME = "3.2.3"sv;  // keep in sync with VERSION in ng.cmake
+	inline constexpr auto PROJECT = "ImmersiveHUD"sv;
+}
+#else
 #include "Version.h"
+#endif

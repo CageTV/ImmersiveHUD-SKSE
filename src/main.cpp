@@ -52,7 +52,9 @@ void OnInit(SKSE::MessagingInterface::Message* a_msg)
 	}
 }
 
-#ifdef SKYRIM_AE
+#ifdef IHUD_NG
+// the ng build generates SKSEPlugin_Version / SKSEPlugin_Query from ng.cmake
+#elif defined(SKYRIM_AE)
 extern "C" DLLEXPORT constinit auto SKSEPlugin_Version = []() {
 	SKSE::PluginVersionData v;
 	v.PluginVersion(Version::MAJOR);
@@ -105,7 +107,11 @@ void InitializeLog()
 	logger::info(FMT_STRING("{} v{}"), Version::PROJECT, Version::NAME);
 }
 
+#ifdef IHUD_NG
+SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
+#else
 extern "C" DLLEXPORT bool SKSEAPI SKSEPlugin_Load(const SKSE::LoadInterface* a_skse)
+#endif
 {
 	InitializeLog();
 

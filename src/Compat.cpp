@@ -272,6 +272,12 @@ bool Compat::IsCrosshairTargetValid()
 	return false;
 }
 
+#ifdef IHUD_NG
+#	define CASTERS(p) (p)->GetActorRuntimeData().magicCasters
+#else
+#	define CASTERS(p) (p)->magicCasters
+#endif
+
 bool Compat::IsPlayerCasting(RE::PlayerCharacter* a_player)
 {
 	if (!a_player) {
@@ -279,14 +285,14 @@ bool Compat::IsPlayerCasting(RE::PlayerCharacter* a_player)
 	}
 
 	bool leftCasting = false;
-	if (auto* leftCaster = a_player->magicCasters[0]) {
+	if (auto* leftCaster = CASTERS(a_player)[0]) {
 		if (leftCaster->currentSpell) {
 			leftCasting = IsSpellContextual(leftCaster->currentSpell);
 		}
 	}
 
 	bool rightCasting = false;
-	if (auto* rightCaster = a_player->magicCasters[1]) {
+	if (auto* rightCaster = CASTERS(a_player)[1]) {
 		if (rightCaster->currentSpell) {
 			rightCasting = IsSpellContextual(rightCaster->currentSpell);
 		}
