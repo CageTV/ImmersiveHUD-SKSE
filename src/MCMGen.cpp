@@ -55,6 +55,19 @@ namespace MCMGen
 		};
 	}
 
+	bool HasGeneralPage(const json& a_config)
+	{
+		if (!a_config.is_object() || !a_config.contains("pages") || !a_config["pages"].is_array()) {
+			return false;
+		}
+		for (const auto& page : a_config["pages"]) {
+			if (page.is_object() && page.value("pageDisplayName", "") == "$fzIH_PageGeneral") {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	void SmartAppendIni(const std::vector<std::string>& a_newKeys, const char* a_section, const fs::path& a_path, CSimpleIniA& a_ini)
 	{
 		if (a_newKeys.empty()) {
@@ -129,11 +142,39 @@ namespace MCMGen
 					originalConfig = json::parse(inFile);
 					config = originalConfig;
 				} catch (...) {
+					logger::warn("config.json could not be parsed.");
 					config = json::object();
 				}
 			} else {
 				config = json::object();
 			}
+
+			// A config without the General page is unusable: the page content is only ever generated
+			// from the shipped file, so writing it back as-is would leave the MCM broken for good
+			// ("Error loading config" / an empty MCM). Rebuild it from the pristine template instead.
+			if (!HasGeneralPage(config)) {
+				const fs::path templatePath = configDir / "config.default.json";
+				json restored;
+				try {
+					std::ifstream tmplFile(templatePath);
+					restored = json::parse(tmplFile);
+				} catch (...) {
+					restored = json::object();
+				}
+
+				if (!HasGeneralPage(restored)) {
+					logger::error("config.json has no General page and {} is missing or invalid. Leaving the MCM config untouched.",
+						templatePath.string());
+					return;
+				}
+
+				logger::warn("config.json had no General page. Restored it from {}.", templatePath.string());
+				config = restored;
+				originalConfig = json::object();  // force a write
+			}
+
+			// MCM Helper versions differ in how they treat "$schema"; it is only an editor hint.
+			config.erase("$schema");
 
 			if (!config.contains("pages") || !config["pages"].is_array()) {
 				config["pages"] = json::array();

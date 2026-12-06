@@ -1,0 +1,262 @@
+{
+  "displayName": "$fzIH_ModName",
+  "modName": "ImmersiveHUD",
+  "pages": [
+    {
+      "content": [
+        {
+          "text": "$fzIH_HeaderHUD",
+          "type": "header"
+        },
+        {
+          "text": "$fzIH_HeaderContext",
+          "type": "header"
+        },
+        {
+          "help": "$fzIH_HelpToggleKey",
+          "id": "iToggleKey:HUD",
+          "ignoreConflicts": true,
+          "text": "$fzIH_ToggleKey",
+          "type": "keymap",
+          "valueOptions": {
+            "defaultValue": 45,
+            "sourceType": "ModSettingInt"
+          }
+        },
+        {
+          "help": "$fzIH_HelpCrosshair",
+          "id": "bEnabled:Crosshair",
+          "text": "$fzIH_Crosshair",
+          "type": "toggle",
+          "valueOptions": {
+            "defaultValue": true,
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "help": "$fzIH_HelpDisplayDuration",
+          "id": "fDisplayDuration:HUD",
+          "text": "$fzIH_DisplayDuration",
+          "type": "slider",
+          "valueOptions": {
+            "defaultValue": 0.0,
+            "formatString": "{1}s",
+            "max": 10.0,
+            "min": 0.0,
+            "sourceType": "ModSettingFloat",
+            "step": 0.5
+          }
+        },
+        {
+          "help": "$fzIH_HelpSneakMeter",
+          "id": "bEnabled:SneakMeter",
+          "text": "$fzIH_SneakMeter",
+          "type": "toggle",
+          "valueOptions": {
+            "defaultValue": true,
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "help": "$fzIH_HelpHoldMode",
+          "id": "bHoldMode:HUD",
+          "text": "$fzIH_HoldMode",
+          "type": "toggle",
+          "valueOptions": {
+            "defaultValue": false,
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "help": "$fzIH_HelpCrosshairAim",
+          "id": "bHideWhileAiming:Crosshair",
+          "text": "$fzIH_CrosshairAim",
+          "type": "toggle",
+          "valueOptions": {
+            "defaultValue": false,
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "help": "$fzIH_HelpStartVisible",
+          "id": "bStartVisible:HUD",
+          "text": "$fzIH_StartVisible",
+          "type": "toggle",
+          "valueOptions": {
+            "defaultValue": false,
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "help": "$fzIH_HelpCrosshairSneak",
+          "id": "bHideWhileSneaking:Crosshair",
+          "text": "$fzIH_CrosshairSneak",
+          "type": "toggle",
+          "valueOptions": {
+            "defaultValue": false,
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "help": "$fzIH_HelpFadeInSpeed",
+          "id": "iFadeInSpeed:HUD",
+          "text": "$fzIH_FadeInSpeed",
+          "type": "slider",
+          "valueOptions": {
+            "defaultValue": 10,
+            "formatString": "{0}",
+            "max": 20,
+            "min": 1,
+            "sourceType": "ModSettingInt",
+            "step": 1
+          }
+        },
+        {
+          "help": "$fzIH_HelpContextOpMin",
+          "id": "fContextOpacityMin:HUD",
+          "text": "$fzIH_ContextOpMin",
+          "type": "slider",
+          "valueOptions": {
+            "defaultValue": 0,
+            "formatString": "{0}%",
+            "max": 100,
+            "min": 0,
+            "sourceType": "ModSettingFloat",
+            "step": 1
+          }
+        },
+        {
+          "help": "$fzIH_HelpFadeOutSpeed",
+          "id": "iFadeOutSpeed:HUD",
+          "text": "$fzIH_FadeOutSpeed",
+          "type": "slider",
+          "valueOptions": {
+            "defaultValue": 5,
+            "formatString": "{0}",
+            "max": 20,
+            "min": 1,
+            "sourceType": "ModSettingInt",
+            "step": 1
+          }
+        },
+        {
+          "help": "$fzIH_HelpContextOpMax",
+          "id": "fContextOpacityMax:HUD",
+          "text": "$fzIH_ContextOpMax",
+          "type": "slider",
+          "valueOptions": {
+            "defaultValue": 100,
+            "formatString": "{0}%",
+            "max": 100,
+            "min": 0,
+            "sourceType": "ModSettingFloat",
+            "step": 1
+          }
+        },
+        {
+          "help": "$fzIH_HelpHUDOpMin",
+          "id": "fHUDOpacityMin:HUD",
+          "text": "$fzIH_HUDOpMin",
+          "type": "slider",
+          "valueOptions": {
+            "defaultValue": 0,
+            "formatString": "{0}%",
+            "max": 100,
+            "min": 0,
+            "sourceType": "ModSettingFloat",
+            "step": 1
+          }
+        },
+        {
+          "type": "empty"
+        },
+        {
+          "help": "$fzIH_HelpHUDOpMax",
+          "id": "fHUDOpacityMax:HUD",
+          "text": "$fzIH_HUDOpMax",
+          "type": "slider",
+          "valueOptions": {
+            "defaultValue": 100,
+            "formatString": "{0}%",
+            "max": 100,
+            "min": 0,
+            "sourceType": "ModSettingFloat",
+            "step": 1
+          }
+        },
+        {
+          "type": "empty"
+        },
+        {
+          "help": "$fzIH_HelpShowCombat",
+          "id": "bShowInCombat:HUD",
+          "text": "$fzIH_ShowCombat",
+          "type": "toggle",
+          "valueOptions": {
+            "defaultValue": true,
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "text": "$fzIH_HeaderDebug",
+          "type": "header"
+        },
+        {
+          "help": "$fzIH_HelpShowWeapon",
+          "id": "bShowWeaponDrawn:HUD",
+          "text": "$fzIH_ShowWeapon",
+          "type": "toggle",
+          "valueOptions": {
+            "defaultValue": true,
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "help": "$fzIH_HelpDumpHUD",
+          "id": "bDumpHUD:HUD",
+          "text": "$fzIH_DumpHUD",
+          "type": "toggle",
+          "valueOptions": {
+            "defaultValue": false,
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "empty"
+        },
+        {
+          "help": "$fzIH_HelpLogFlags",
+          "id": "bLogMenuFlags:HUD",
+          "text": "$fzIH_LogFlags",
+          "type": "toggle",
+          "valueOptions": {
+            "defaultValue": false,
+            "sourceType": "ModSettingBool"
+          }
+        }
+      ],
+      "pageDisplayName": "$fzIH_PageGeneral"
+    },
+    {
+      "content": [
+        {
+          "text": "$fzIH_ElementNewFound",
+          "type": "text"
+        }
+      ],
+      "pageDisplayName": "$fzIH_PageElements"
+    },
+    {
+      "content": [
+        {
+          "text": "$fzIH_WidgetNewFound",
+          "type": "text"
+        }
+      ],
+      "pageDisplayName": "$fzIH_PageWidgets"
+    }
+  ],
+  "pluginRequirements": [
+    "ImmersiveHUD.esp"
+  ]
+}
