@@ -1,0 +1,19 @@
+ImmersiveHUD SKSE (1.7.x build) - license notice
+
+Source code: https://github.com/CageTV/ImmersiveHUD-SKSE
+(fork of https://github.com/Fuzzlesz/ImmersiveHUD-SKSE, ImmersiveHUD SKSE by Fuzzlesz, Nexus 166799).
+The complete source of this download is in that repository; the tag matching this release is named in the release notes.
+
+Copyright (c) 2025 fuzzles (original work, MIT License, LICENSE-MIT.txt, kept unchanged) and CageTV, for the Skyrim 1.7.x changes.
+
+The source files are licensed under the MIT License. The ImmersiveHUD.dll in this download is built with alandtse's CommonLibSSE-NG
+(https://github.com/alandtse/CommonLibSSE-NG), which is licensed under the GNU General Public License v3.0 with a modding
+exception. The compiled ImmersiveHUD.dll is therefore distributed under the terms of the GNU General Public License, version 3 or
+(at your option) any later version. The MIT License is compatible with this. The full, unmodified GPL-3.0 text is in LICENSE.txt
+in this download (LICENSE in the repository).
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as
+published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
