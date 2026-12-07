@@ -291,16 +291,20 @@ namespace Utils
 				continue;
 			}
 
+			// SkyUI widgets expose their clip as "widget", but some widgets (e.g. Breakable
+			// Equipment System) load straight into the container slot, or carry a "widget"
+			// member that is not a display object. In both cases use the slot itself.
 			RE::GFxValue widget;
-			if (!entry.GetMember("widget", &widget)) {
+			if (!entry.GetMember("widget", &widget) || !widget.IsDisplayObject()) {
 				if (entry.IsDisplayObject()) {
 					widget = entry;
 				} else {
+					static std::unordered_set<std::string> s_loggedSkips;
+					if (s_loggedSkips.insert(a_path + "." + indexStr).second) {
+						logger::info("Skipped {}.{}: not a display object", a_path, indexStr);
+					}
 					continue;
 				}
-			}
-			if (!widget.IsDisplayObject()) {
-				continue;
 			}
 
 			std::string widgetPath = a_path + "." + indexStr;

@@ -85,7 +85,7 @@ namespace stl
 namespace Version
 {
 	inline constexpr std::size_t MAJOR = 3;
-	inline constexpr auto NAME = "3.2.4"sv;  // keep in sync with VERSION in ng.cmake
+	inline constexpr auto NAME = "3.2.5"sv;  // keep in sync with VERSION in ng.cmake
 	inline constexpr auto PROJECT = "ImmersiveHUD"sv;
 }
 #else
