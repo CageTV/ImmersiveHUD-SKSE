@@ -334,7 +334,30 @@ namespace Utils
 		_depth(a_depth)
 	{}
 
+	// The engine's VisitMembers and GetMember dereference a null object for some display objects that are not loaded (Dump HUD crashed
+	// on the QuestItemList of the Quest menu). The dump is a diagnostic: a bad node is skipped and named in the log instead of taking the game down.
+	// No object with a destructor may live in the function that holds __try, hence the thin wrapper.
+	namespace
+	{
+		bool VisitGuarded(DebugVisitor& a_visitor, const char* a_name, const RE::GFxValue& a_val)
+		{
+			__try {
+				a_visitor.VisitUnguarded(a_name, a_val);
+				return true;
+			} __except (EXCEPTION_EXECUTE_HANDLER) {
+				return false;
+			}
+		}
+	}
+
 	void DebugVisitor::Visit(const char* a_name, const RE::GFxValue& a_val)
+	{
+		if (!VisitGuarded(*this, a_name, a_val)) {
+			logger::warn("Dump HUD: skipped {}.{} (the engine faulted while reading it)", _prefix, a_name ? a_name : "?");
+		}
+	}
+
+	void DebugVisitor::VisitUnguarded(const char* a_name, const RE::GFxValue& a_val)
 	{
 		if (!a_name) {
 			return;

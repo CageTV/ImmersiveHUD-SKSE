@@ -54,6 +54,7 @@ private:
 
 	// Debugging
 	void DumpHUDStructure();
+	bool DumpHUDStructureGuarded();
 
 	// State Flags
 	bool _userWantsVisible = false;

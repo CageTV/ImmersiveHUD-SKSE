@@ -4,12 +4,13 @@ Fork of [Fuzzlesz/ImmersiveHUD-SKSE](https://github.com/Fuzzlesz/ImmersiveHUD-SK
 
 **This fork only exists until the original author updates theirs.** Once the original supports Skyrim 1.7.x and fixes the items below, use the original.
 
-## What this fork changes (3.2.5)
+## What this fork changes (3.2.6)
 - **Skyrim 1.7.x (1.7.104) support.** Built on alandtse's CommonLibSSE-NG so one DLL loads on 1.6.1170 and 1.7.x. The hooks are vtable-only, so no offsets changed.
 - **Breakable Equipment System widget** (reported on Nexus): widgets that load straight into a SkyUI `WidgetContainer` slot, as `bes_textwidget` does, were never discovered, so they were missing from the MCM Widgets page and stayed visible when the HUD was toggled. They are now discovered and controlled.
 - **MCM "broken JSON" / "Error loading config" / `{"pages": []}`** (reported on Nexus): when `config.json` could not be parsed the plugin wrote an empty page list that never recovered. It now restores the General page from the new `config.default.json`, or leaves the file alone if that is missing. The `$schema` key is removed from the generated config (older MCM Helper builds report "Invalid key: $schema").
+- **Dump HUD crash** (3.2.6): switching on *Dump HUD structure* and pressing the HUD key could crash the game while the dump read the Quest menu's item list. The dump now skips a node the engine faults on and says so in `ImmersiveHUD.log`, instead of ending the game. It is a diagnostic toggle; leave it off in normal play.
 
-Not changed: the red overlay in the Quest menu (Quest Journal mod + Skyrim Souls) and the crash when opening containers have no known cause yet.
+Not changed: the red overlay in the Quest menu (Quest Journal mod + Skyrim Souls) and the crash when opening containers have no known cause yet (no crash log of it exists).
 
 ## Install
 Install the original mod first, then put `SKSE/Plugins/ImmersiveHUD.dll` and the two files in `MCM/Config/ImmersiveHUD/` from this download over the original ones. Your settings stay as they are.

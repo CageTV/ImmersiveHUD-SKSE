@@ -47,6 +47,7 @@ namespace Utils
 	public:
 		DebugVisitor(std::string a_prefix, int a_depth);
 		void Visit(const char* a_name, const RE::GFxValue& a_val) override;
+		void VisitUnguarded(const char* a_name, const RE::GFxValue& a_val);
 
 	private:
 		std::string _prefix;

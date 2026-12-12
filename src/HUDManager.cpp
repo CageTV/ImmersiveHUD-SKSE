@@ -247,7 +247,9 @@ void HUDManager::OnButtonDown()
 
 	if (settings->IsDumpHUDEnabled()) {
 		SKSE::GetTaskInterface()->AddUITask([this]() {
-			DumpHUDStructure();
+			if (!DumpHUDStructureGuarded()) {
+				logger::warn("Dump HUD: the engine faulted while dumping the HUD; the dump is incomplete");
+			}
 			Settings::GetSingleton()->SetDumpHUDEnabled(false);
 			logger::info("Dump complete. 'bDumpHUD' has been disabled in settings.");
 		});
@@ -884,6 +886,17 @@ void HUDManager::ScanForWidgets(bool a_forceUpdate, bool a_deepScan, bool a_isRu
 			logger::info("Config updated [Runtime={}]. Found {} external, {} internal.",
 				a_isRuntime, externalCount, containerCount);
 		}
+	}
+}
+
+// see Utils.cpp: a fault inside the engine while dumping must not end the game
+bool HUDManager::DumpHUDStructureGuarded()
+{
+	__try {
+		DumpHUDStructure();
+		return true;
+	} __except (EXCEPTION_EXECUTE_HANDLER) {
+		return false;
 	}
 }
 
