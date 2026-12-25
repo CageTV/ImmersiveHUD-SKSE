@@ -4,8 +4,9 @@ Fork of [Fuzzlesz/ImmersiveHUD-SKSE](https://github.com/Fuzzlesz/ImmersiveHUD-SK
 
 **This fork only exists until the original author updates theirs.** Once the original supports Skyrim 1.7.x and fixes the items below, use the original.
 
-## What this fork changes (3.3.0)
+## What this fork changes (3.3.1)
 - **Settings in SKSE Menu Framework** (3.3.0): General, HUD Elements, Widgets and Survival Bars pages. They write the same settings file as the MCM, which still works.
+- **Highlight box** (3.3.1): hovering a setting on the HUD Elements or Widgets pages draws a yellow box around that element on screen.
 - **Keep the game's health, magicka and stamina bars hidden** (3.3.0): one checkbox on HUD Elements, for HUDs that show their own (for example TrueHUD). Every mode except Hidden forces the game's bars visible.
 - **Survival bars** (3.3.0): Frostfall 2026 4.5.2+ and Last Seed 2026 1.4.25+ ask ImmersiveHUD when to show their bars. They start as Ignored. This link is not yet tested in game.
 - **Skyrim 1.7.x (1.7.104) support.** Built on alandtse's CommonLibSSE-NG so one DLL loads on 1.6.1170 and 1.7.x. The hooks are vtable-only, so no offsets changed.
