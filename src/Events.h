@@ -11,7 +11,7 @@ namespace Events
 
 		RE::BSEventNotifyControl ProcessEvent(RE::InputEvent* const* a_event, RE::BSTEventSource<RE::InputEvent*>* a_eventSource) override;
 
-	private:
+	public:
 		// Helper to map XInput driver masks to SkyUI integer codes
 		static std::uint32_t RemapGamepadCode(std::uint32_t a_rawCode);
 

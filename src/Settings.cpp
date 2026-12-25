@@ -1,4 +1,5 @@
 #include "Settings.h"
+#include "ExternalBars.h"
 #include "HUDElements.h"
 #include "Utils.h"
 
@@ -66,6 +67,12 @@ void Settings::Load()
 		_crosshair.hideWhileAiming = ini.GetBoolValue("Crosshair", "bHideWhileAiming", false);
 		_crosshair.hideWhileSneaking = ini.GetBoolValue("Crosshair", "bHideWhileSneaking", false);
 		_sneakMeter.enabled = ini.GetBoolValue("SneakMeter", "bEnabled", true);
+
+		// --- Bars drawn by other SKSE plugins ---
+		for (std::size_t i = 0; i < ExternalBars::kDefs.size(); ++i) {
+			const auto key = std::string("iMode_") + ExternalBars::kDefs[i].id;
+			_externalModes[i] = static_cast<int>(ini.GetLongValue("SurvivalBars", key.c_str(), kIgnored));
+		}
 
 		// --- Map Vanilla HUD Elements ---
 		_widgetPathToMode.clear();

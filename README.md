@@ -4,7 +4,10 @@ Fork of [Fuzzlesz/ImmersiveHUD-SKSE](https://github.com/Fuzzlesz/ImmersiveHUD-SK
 
 **This fork only exists until the original author updates theirs.** Once the original supports Skyrim 1.7.x and fixes the items below, use the original.
 
-## What this fork changes (3.2.6)
+## What this fork changes (3.3.0)
+- **Settings in SKSE Menu Framework** (3.3.0): General, HUD Elements, Widgets and Survival Bars pages. They write the same settings file as the MCM, which still works.
+- **Keep the game's health, magicka and stamina bars hidden** (3.3.0): one checkbox on HUD Elements, for HUDs that show their own (for example TrueHUD). Every mode except Hidden forces the game's bars visible.
+- **Survival bars** (3.3.0): Frostfall 2026 4.5.2+ and Last Seed 2026 1.4.25+ ask ImmersiveHUD when to show their bars. They start as Ignored. This link is not yet tested in game.
 - **Skyrim 1.7.x (1.7.104) support.** Built on alandtse's CommonLibSSE-NG so one DLL loads on 1.6.1170 and 1.7.x. The hooks are vtable-only, so no offsets changed.
 - **Breakable Equipment System widget** (reported on Nexus): widgets that load straight into a SkyUI `WidgetContainer` slot, as `bes_textwidget` does, were never discovered, so they were missing from the MCM Widgets page and stayed visible when the HUD was toggled. They are now discovered and controlled.
 - **MCM "broken JSON" / "Error loading config" / `{"pages": []}`** (reported on Nexus): when `config.json` could not be parsed the plugin wrote an empty page list that never recovered. It now restores the General page from the new `config.default.json`, or leaves the file alone if that is missing. The `$schema` key is removed from the generated config (older MCM Helper builds report "Invalid key: $schema").

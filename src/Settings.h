@@ -55,6 +55,7 @@ public:
 	[[nodiscard]] float GetContextOpacityMax() const { return _contextOpacityMax; }
 
 	[[nodiscard]] int GetWidgetMode(const std::string& a_rawPath) const;
+	[[nodiscard]] int GetExternalMode(std::size_t a_index) const { return _externalModes[a_index]; }
 
 	[[nodiscard]] const std::set<std::string>& GetSubWidgetPaths() const { return _subWidgetPaths; }
 	[[nodiscard]] std::string GetWidgetSource(const std::string& a_path) const;
@@ -90,6 +91,7 @@ private:
 	CrosshairSettings _crosshair;
 	SneakMeterSettings _sneakMeter;
 
+	std::array<int, 3> _externalModes{ kIgnored, kIgnored, kIgnored };
 	std::map<std::string, int> _widgetPathToMode;
 	std::map<std::string, int> _dynamicWidgetModes;
 	std::set<std::string> _subWidgetPaths;

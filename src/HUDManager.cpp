@@ -1,5 +1,6 @@
 #include "Compat.h"
 #include "Events.h"
+#include "ExternalBars.h"
 #include "HUDElements.h"
 #include "HUDManager.h"
 #include "MCMGen.h"
@@ -310,6 +311,10 @@ void HUDManager::Update(float a_delta)
 			compat->ManageSmoothCamStealthControl(false);
 		}
 
+		for (auto& alpha : ExternalBars::alphas) {
+			alpha.store(1.0f, std::memory_order_relaxed);
+		}
+
 		if (!_wasHidden) {
 			_wasHidden = true;
 			SKSE::GetTaskInterface()->AddUITask([this]() { ApplyAlphaToHUD(0.0f); });
@@ -527,6 +532,7 @@ void HUDManager::Update(float a_delta)
 		compat->ManageSmoothCamCrosshairControl(true);
 		compat->ManageSmoothCamStealthControl(true);
 		SKSE::GetTaskInterface()->AddUITask([this]() { ApplyAlphaToHUD(0.0f); });
+		PublishExternalBars(true);
 		return;
 	}
 
@@ -603,7 +609,50 @@ void HUDManager::Update(float a_delta)
 		_timer += _prevDelta;
 	}
 
+	PublishExternalBars(shouldHide);
 	ApplyAlphaToHUD(_currentAlpha);
+}
+
+// ==========================================
+// Bars drawn by other SKSE plugins
+// ==========================================
+
+void HUDManager::PublishExternalBars(bool a_hidden)
+{
+	const auto settings = Settings::GetSingleton();
+	for (std::size_t i = 0; i < ExternalBars::kDefs.size(); ++i) {
+		float alpha = _currentAlpha;
+		switch (settings->GetExternalMode(i)) {
+		case Settings::kIgnored:
+			ExternalBars::alphas[i].store(1.0f, std::memory_order_relaxed);
+			continue;
+		case Settings::kVisible:
+			alpha = settings->GetHUDOpacityMax();
+			break;
+		case Settings::kHidden:
+			alpha = 0.0f;
+			break;
+		case Settings::kInterior:
+			alpha = _interiorAlpha;
+			break;
+		case Settings::kExterior:
+			alpha = _exteriorAlpha;
+			break;
+		case Settings::kInCombat:
+			alpha = _combatAlpha;
+			break;
+		case Settings::kNotInCombat:
+			alpha = _notInCombatAlpha;
+			break;
+		case Settings::kWeaponDrawn:
+			alpha = _weaponAlpha;
+			break;
+		case Settings::kLockedOn:
+			alpha = _lockedOnAlpha;
+			break;
+		}
+		ExternalBars::alphas[i].store(a_hidden ? 0.0f : std::clamp(alpha / 100.0f, 0.0f, 1.0f), std::memory_order_relaxed);
+	}
 }
 
 // ==========================================

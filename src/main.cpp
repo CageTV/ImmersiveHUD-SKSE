@@ -1,6 +1,7 @@
 #include "Compat.h"
 #include "HUDManager.h"
 #include "MCMGen.h"
+#include "Menu.h"
 #include "PCH.h"
 #include "Settings.h"
 
@@ -47,6 +48,7 @@ void OnInit(SKSE::MessagingInterface::Message* a_msg)
 	case SKSE::MessagingInterface::kDataLoaded:
 		HUDManager::GetSingleton()->InstallHooks();
 		compat->InitExternalData();
+		Menu::Register();
 		break;
 
 	}
